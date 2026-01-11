@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali-Bake Chicken Foods | Muzaffarnagar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- कस्टम CSS --- */
+        :root {
+            --primary-red: #d32f2f; /* आपके बोर्ड का लाल रंग */
+            --secondary-yellow: #ffc107; /* आपके बोर्ड का पीला रंग */
+            --dark-bg: #212529;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+        }
+
+        /* नेविगेशन बार */
+        .navbar {
+            background-color: var(--primary-red) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--secondary-yellow) !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+        .btn-order-nav {
+            background-color: var(--secondary-yellow);
+            color: var(--dark-bg);
+            font-weight: 700;
+            border: none;
+        }
+
+        /* हीरो सेक्शन (बैनर) */
+        .hero-section {
+            /* नोट: नीचे दी गई इमेज को अपनी दुकान की असली बढ़िया फोटो से बदलें */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://source.unsplash.com/1600x900/?roasted-chicken,bbq');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary-yellow);
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* मेनू सेक्शन */
+        .menu-section {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        /* मेनू टैब्स का डिज़ाइन */
+        .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+            background-color: var(--primary-red);
+            color: var(--secondary-yellow);
+        }
+        .nav-pills .nav-link {
+            color: var(--primary-red);
+            font-weight: 600;
+            margin: 0 5px;
+            border-radius: 30px;
+            padding: 10px 25px;
+        }
+
+        /* मेनू आइटम कार्ड */
+        .menu-item-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-left: 5px solid var(--primary-red);
+        }
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+        }
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+        }
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+        .price-details span {
+            font-size: 0.9rem;
+            color: #666;
+            margin-right: 10px;
+            background: #eee;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+        .price-details .price-highlight {
+             color: var(--primary-red);
+             font-weight: bold;
+        }
+
+        /* फूटर और संपर्क */
+        .contact-section {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 40px 0;
+        }
+        .contact-info i {
+            color: var(--secondary-yellow);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .footer-bottom {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        /* मोबाइल के लिए */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .nav-pills .nav-link { margin-bottom: 10px; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-drumstick-bite me-2"></i>ALI-BAKE CHICKEN</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#menu">हमारा मेनू</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">संपर्क करें</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="tel:9760854756" class="btn btn-order-nav px-4 py-2">
+                            <i class="fas fa-phone-alt me-2"></i>ऑर्डर करें
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">लजीज चिकन का असली स्वाद!</h1>
+            <p class="hero-subtitle">Mehmoodiya Market, Muzaffarnagar का मशहूर Ali-Bake</p>
+            <p class="mb-4">Owner: Mohd Amir Saifi</p>
+            <a href="#menu" class="btn btn-lg btn-warning fw-bold px-5 py-3" style="background-color: var(--secondary-yellow); border:none;">
+                <i class="fas fa-utensils me-2"></i>मेनू देखें
+            </a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-book-open me-2"></i>हमारा खास मेनू</h2>
+
+            <ul class="nav nav-pills justify-content-center mb-5" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-dry-tab" data-bs-toggle="pill" data-bs-target="#pills-dry" type="button" role="tab">🍗 Dry Items</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-gravy-tab" data-bs-toggle="pill" data-bs-target="#pills-gravy" type="button" role="tab">🥘 Gravy Items</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-pizza-tab" data-bs-toggle="pill" data-bs-target="#pills-pizza" type="button" role="tab">🍕 Pizza's</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+
+                <div class="tab-pane fade show active" id="pills-dry" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="menu-item-card d-flex justify-content-between align-items-center">
+                                <div><h5 class="item-name mb-0">1. Chicken Kabab (Dry)</h5><small>1 Pcs</small></div>
+                                <div class="price-tag">₹30</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item-card d-flex justify-content-between align-items-center">
+                                <div><h5 class="item-name mb-0">2. Chicken Shawarma</h5><small>1 Pcs</small></div>
+                                <div class="price-tag">₹50</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item-card d-flex justify-content-between align-items-center">
+                                <div><h5 class="item-name mb-0">3. Chicken Burger</h5><small>1 Pcs</small></div>
+                                <div class="price-tag">₹70</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item-card d-flex justify-content-between align-items-center">
+                                <div><h5 class="item-name mb-0">4. Chicken Twister</h5><small>1 Pcs</small></div>
+                                <div class="price-tag">₹70</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 mt-3"><h5 class="text-muted">Chicken Fry Specials</h5></div>
+                        
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">5. Chicken Fry</h5>
+                                <div class="price-details mt-2">
+                                    <span>Q: <b class="price-highlight">₹80</b></span>
+                                    <span>H: <b class="price-highlight">₹150</b></span>
+                                    <span>F: <b class="price-highlight">₹300</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">6. Chicken Fry (Hara Bhara)</h5>
+                                <div class="price-details mt-2">
+                                    <span>Q: <b class="price-highlight">₹90</b></span>
+                                    <span>H: <b class="price-highlight">₹160</b></span>
+                                    <span>F: <b class="price-highlight">₹300</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">7. Chicken Fry (Full Cream)</h5>
+                                <div class="price-details mt-2">
+                                    <span>Q: <b class="price-highlight">₹100</b></span>
+                                    <span>H: <b class="price-highlight">₹180</b></span>
+                                    <span>F: <b class="price-highlight">₹350</b></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">8. Chicken Broast</h5>
+                                <div class="price-details mt-2">
+                                    <span>H: <b class="price-highlight">₹140</b></span>
+                                    <span>F: <b class="price-highlight">₹260</b></span>
+                                    <span>Full: <b class="price-highlight">₹500</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">9. Chicken Popcorn</h5>
+                                <div class="price-details mt-2">
+                                    <span>H: <b class="price-highlight">₹150</b></span>
+                                    <span>F: <b class="price-highlight">₹280</b></span>
+                                    <span>Full: <b class="price-highlight">₹560</b></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">11. Chicken Tandoori (Dry)</h5>
+                                <div class="price-details mt-2">
+                                    <span>H: <b class="price-highlight">₹100</b></span>
+                                    <span>F: <b class="price-highlight">₹200</b></span>
+                                    <span>Full: <b class="price-highlight">₹400</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6 mt-3">
+                            <div class="menu-item-card d-flex justify-content-between align-items-center" style="background: #fff3cd;">
+                                <div><h5 class="item-name mb-0">12. Roti (Rumali/Tandoori)</h5></div>
+                                <div class="price-tag">₹6/-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-gravy" role="tabpanel">
+                     <div class="text-center mb-4">
+                        <img src="https://source.unsplash.com/800x400/?butter-chicken,curry" alt="Gravy Items" class="img-fluid rounded shadow" style="max-height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Chicken Kabab (Cream)</h5>
+                                <small>1 Pcs: ₹50</small>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Chicken Tikka (Cream)</h5>
+                                <div class="price-details mt-2">
+                                    <span>H: <b class="price-highlight">₹150</b></span>
+                                    <span>F: <b class="price-highlight">₹280</b></span>
+                                    <span>Full: <b class="price-highlight">₹550</b></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Chicken Afghani (Cream)</h5>
+                                <div class="price-details mt-2">
+                                    <span>H: <b class="price-highlight">₹150</b></span>
+                                    <span>F: <b class="price-highlight">₹280</b></span>
+                                    <span>Full: <b class="price-highlight">₹560</b></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Chicken Barra</h5>
+                                <div class="price-details mt-2">
+                                    <span>H: <b class="price-highlight">₹150</b></span>
+                                    <span>F: <b class="price-highlight">₹280</b></span>
+                                    <span>Full: <b class="price-highlight">₹560</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Chicken Kaju Keema</h5>
+                                <div class="price-details mt-2">
+                                    <span>Q: <b class="price-highlight">₹100</b></span>
+                                    <span>H: <b class="price-highlight">₹160</b></span>
+                                    <span>F: <b class="price-highlight">₹300</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Chicken Changezi</h5>
+                                <div class="price-details mt-2">
+                                    <span>Q: <b class="price-highlight">₹80</b></span>
+                                    <span>H: <b class="price-highlight">₹160</b></span>
+                                    <span>F: <b class="price-highlight">₹300</b></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-pizza" role="tabpanel">
+                     <div class="text-center mb-4">
+                        <img src="https://source.unsplash.com/800x400/?pizza,cheese" alt="Pizzas" class="img-fluid rounded shadow" style="max-height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 text-center mb-3">
+                            <span class="badge bg-danger me-2">S = Small (6 Inch)</span>
+                            <span class="badge bg-warning text-dark">M = Medium</span>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Garden Fresh Pizza <small style="font-size:0.8rem">(Onion, Capsicum)</small></h5>
+                                <div class="price-details mt-2 d-flex justify-content-between">
+                                    <span>Small: <b class="price-highlight">₹70</b></span>
+                                    <span>Medium: <b class="price-highlight">₹100</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Cheese Corn Pizza</h5>
+                                <div class="price-details mt-2 d-flex justify-content-between">
+                                    <span>Small: <b class="price-highlight">₹70</b></span>
+                                    <span>Medium: <b class="price-highlight">₹100</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Margherita Pizza</h5>
+                                <div class="price-details mt-2 d-flex justify-content-between">
+                                    <span>Small: <b class="price-highlight">₹80</b></span>
+                                    <span>Medium: <b class="price-highlight">₹120</b></span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">Cheese Paneer Pizza</h5>
+                                <div class="price-details mt-2 d-flex justify-content-between">
+                                    <span>Small: <b c
