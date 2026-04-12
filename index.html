@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Ali-Bake Chicken | Muzaffarnagar's Finest | Order on WhatsApp</title>
-    <meta name="description" content="Authentic chicken dishes, kababs, pizzas & special murg fry. Order directly on WhatsApp with pre-filled details. Fast delivery in Muzaffarnagar.">
+    <title>Ali-Bake Chicken | Premium Chicken Delights | Muzaffarnagar</title>
+    <meta name="description" content="Order authentic chicken dishes, kababs, pizzas, and special murg fry directly on WhatsApp. Premium taste, instant confirmation.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         * {
@@ -16,34 +16,38 @@
         }
 
         :root {
-            --primary: #c72a2a;
-            --primary-dark: #a11f1f;
-            --gold: #f9b43a;
-            --gold-dark: #e09d1e;
-            --dark: #1e1e2a;
-            --light: #fffaf2;
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --accent: #fbbf24;
+            --accent-dark: #f59e0b;
+            --dark: #1f2937;
+            --light: #fef9f0;
+            --gray-bg: #f3f4f6;
             --whatsapp: #25D366;
             --whatsapp-dark: #128C7E;
-            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
-            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
             background: var(--light);
             scroll-behavior: smooth;
         }
 
         /* Navbar */
         .navbar {
-            background: var(--primary);
+            background: rgba(220, 38, 38, 0.98);
+            backdrop-filter: blur(4px);
             padding: 0.8rem 0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
         }
 
         .navbar-brand {
             font-weight: 800;
-            font-size: 1.7rem;
+            font-size: 1.8rem;
             background: linear-gradient(135deg, #FFE484, #FFC107);
             -webkit-background-clip: text;
             background-clip: text;
@@ -54,63 +58,94 @@
         .nav-link {
             font-weight: 600;
             color: white !important;
-            margin: 0 0.3rem;
+            margin: 0 0.5rem;
             transition: 0.2s;
         }
 
         .nav-link:hover {
-            color: var(--gold) !important;
+            color: var(--accent) !important;
             transform: translateY(-2px);
         }
 
-        .cart-btn-nav {
-            background: var(--gold);
+        .cart-icon-btn {
+            background: var(--accent);
             color: var(--dark);
-            font-weight: 700;
-            border-radius: 40px;
-            padding: 8px 22px;
             border: none;
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-weight: 700;
             transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .cart-btn-nav:hover {
-            background: var(--gold-dark);
+        .cart-icon-btn:hover {
+            background: var(--accent-dark);
             transform: scale(1.02);
+        }
+
+        .cart-badge {
+            background: var(--dark);
+            color: white;
+            border-radius: 50px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 6px;
         }
 
         /* Hero */
         .hero {
-            background: linear-gradient(107deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.6) 100%), url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1600&auto=format');
+            background: linear-gradient(107deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%), url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1600&auto=format');
             background-size: cover;
             background-position: center 30%;
-            padding: 110px 0;
+            padding: 120px 0;
             text-align: center;
         }
 
         .hero h1 {
-            font-size: 3.2rem;
+            font-size: 3.5rem;
             font-weight: 800;
             background: linear-gradient(to right, #FFD966, #FFB347);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            letter-spacing: -1px;
         }
 
-        .btn-warning-custom {
-            background: var(--gold);
+        .btn-gold {
+            background: var(--accent);
             color: var(--dark);
             font-weight: 700;
             padding: 12px 32px;
             border-radius: 50px;
             transition: 0.2s;
+            border: none;
         }
 
-        .btn-outline-light-custom {
+        .btn-outline-white {
             border: 2px solid white;
             color: white;
             font-weight: 700;
             padding: 12px 32px;
             border-radius: 50px;
+            background: transparent;
+            transition: 0.2s;
+        }
+
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Section */
+        .section-title {
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            border-left: 6px solid var(--accent);
+            padding-left: 20px;
+            margin-bottom: 2rem;
         }
 
         /* Menu Tabs */
@@ -122,43 +157,45 @@
             border: 1px solid var(--primary);
             margin: 0 8px;
             background: transparent;
+            transition: 0.2s;
         }
 
         .nav-pills .nav-link.active {
             background: var(--primary);
-            color: var(--gold);
+            color: var(--accent);
             border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
         }
 
-        /* Menu Card */
-        .menu-card {
+        /* Card */
+        .food-card {
             background: white;
-            border-radius: 28px;
+            border-radius: 32px;
             padding: 1.5rem;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
             box-shadow: var(--shadow-sm);
             transition: all 0.3s ease;
             border: 1px solid rgba(0, 0, 0, 0.03);
+            height: 100%;
         }
 
-        .menu-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
+        .food-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
         }
 
-        .item-title {
+        .item-name {
             font-weight: 800;
             font-size: 1.3rem;
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.25rem;
         }
 
-        .price-chip {
+        .price-tag {
             background: #fef2e0;
             padding: 5px 16px;
-            border-radius: 50px;
+            border-radius: 40px;
             font-weight: 700;
             color: var(--primary);
-            font-size: 0.9rem;
         }
 
         /* Variant Buttons */
@@ -166,17 +203,18 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin: 15px 0 10px;
+            margin: 16px 0 12px;
         }
 
         .variant-btn {
-            background: #f1f1ef;
+            background: #f1f5f9;
             border: none;
             padding: 8px 20px;
-            border-radius: 40px;
+            border-radius: 60px;
             font-weight: 600;
-            transition: 0.2s;
-            color: #2c2c2c;
+            transition: all 0.2s;
+            color: #1e293b;
+            cursor: pointer;
         }
 
         .variant-btn:hover {
@@ -185,13 +223,13 @@
             transform: translateY(-2px);
         }
 
-        /* Instant WhatsApp Button (appears below variant) */
+        /* Instant WhatsApp Button Area */
         .instant-wa-area {
-            margin-top: 16px;
-            transition: all 0.2s ease;
+            margin-top: 18px;
+            transition: 0.2s;
         }
 
-        .btn-instant-wa {
+        .btn-wa-direct {
             background: var(--whatsapp);
             color: white;
             font-weight: 700;
@@ -205,10 +243,10 @@
             width: 100%;
             transition: 0.2s;
             border: none;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
         }
 
-        .btn-instant-wa:hover {
+        .btn-wa-direct:hover {
             background: var(--whatsapp-dark);
             transform: scale(1.01);
             color: white;
@@ -218,16 +256,16 @@
         .cart-sidebar {
             position: fixed;
             top: 0;
-            right: -450px;
-            width: 400px;
+            right: -480px;
+            width: 420px;
             height: 100vh;
             background: white;
-            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
             transition: right 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             z-index: 1060;
-            padding: 25px;
+            padding: 28px;
             overflow-y: auto;
-            border-left: 4px solid var(--gold);
+            border-left: 4px solid var(--accent);
         }
 
         .cart-sidebar.open {
@@ -241,7 +279,7 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(3px);
+            backdrop-filter: blur(4px);
             z-index: 1050;
             display: none;
         }
@@ -253,17 +291,17 @@
         /* Floating WhatsApp */
         .float-wa {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
+            bottom: 28px;
+            right: 28px;
             background: var(--whatsapp);
-            width: 58px;
-            height: 58px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 32px;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
             z-index: 1040;
             transition: 0.2s;
         }
@@ -273,37 +311,24 @@
             background: var(--whatsapp-dark);
         }
 
-        /* Footer */
         .footer {
-            background: #0a0c15;
-            color: #9ca3af;
+            background: #0f172a;
+            color: #94a3b8;
         }
 
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .cart-sidebar {
-                width: 100%;
-                right: -100%;
-            }
-
-            .variant-group {
-                gap: 8px;
-            }
-
-            .variant-btn {
-                padding: 6px 16px;
-                font-size: 0.85rem;
-            }
+            .hero h1 { font-size: 2.2rem; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .variant-group { gap: 8px; }
+            .variant-btn { padding: 6px 14px; font-size: 0.8rem; }
+            .navbar-brand { font-size: 1.3rem; }
         }
     </style>
 </head>
 <body>
 
 <!-- Floating WhatsApp -->
-<a href="https://wa.me/919760854756?text=Hello%20Ali-Bake%20Chicken,%20I%20want%20to%20place%20an%20order" class="float-wa" target="_blank">
+<a href="https://wa.me/919760854756?text=Hello%20Ali-Bake%20Chicken%2C%20I%20want%20to%20place%20an%20order" class="float-wa" target="_blank" rel="noopener">
     <i class="fab fa-whatsapp"></i>
 </a>
 
@@ -311,20 +336,20 @@
 <div class="cart-overlay" id="cartOverlay"></div>
 <div class="cart-sidebar" id="cartSidebar">
     <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
-        <h4 class="fw-bold"><i class="fas fa-shopping-bag text-danger me-2"></i>आपका ऑर्डर</h4>
-        <button class="btn-close" id="closeCartBtn"></button>
+        <h4 class="fw-bold"><i class="fas fa-shopping-bag text-danger me-2"></i>Your Order</h4>
+        <button class="btn-close" id="closeCartBtn" aria-label="Close"></button>
     </div>
     <div id="cartItemsList"></div>
     <div class="mt-4 pt-3 border-top">
         <div class="d-flex justify-content-between mb-3">
-            <span class="fw-bold fs-5">कुल राशि:</span>
-            <span class="fw-bold fs-4 text-danger" id="cartTotalAmount">₹0</span>
+            <span class="fw-bold fs-5">Total Amount:</span>
+            <span class="fw-bold fs-3 text-danger" id="cartTotalAmount">₹0</span>
         </div>
         <button class="btn btn-success w-100 fw-bold py-2 mb-2" id="checkoutCartBtn">
-            <i class="fab fa-whatsapp me-2"></i> WhatsApp पर ऑर्डर करें
+            <i class="fab fa-whatsapp me-2"></i> Order on WhatsApp
         </button>
         <button class="btn btn-outline-secondary w-100" id="clearCartBtn">
-            <i class="fas fa-trash-alt me-2"></i> कार्ट खाली करें
+            <i class="fas fa-trash-alt me-2"></i> Clear Cart
         </button>
     </div>
 </div>
@@ -338,12 +363,13 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center gap-2">
-                <li class="nav-item"><a class="nav-link" href="#menu-section">मेनू</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">हमारे बारे में</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">संपर्क</a></li>
+                <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 <li class="nav-item">
-                    <button class="btn cart-btn-nav" id="openCartSidebar">
-                        <i class="fas fa-shopping-cart me-2"></i> कार्ट <span class="badge bg-dark ms-1" id="cartItemCount">0</span>
+                    <button class="cart-icon-btn" id="openCartSidebar">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-badge" id="cartItemCount">0</span>
                     </button>
                 </li>
             </ul>
@@ -351,148 +377,147 @@
     </div>
 </nav>
 
-<!-- Hero -->
+<!-- Hero Section -->
 <section class="hero">
     <div class="container">
-        <h1>लजीज चिकन का असली स्वाद!</h1>
-        <p class="lead text-white mt-3">Mehmoodiya Market, Muzaffarnagar का मशहूर Ali-Bake</p>
-        <p class="text-warning fw-semibold">Owner: Mohd Amir Saifi | Since 2010</p>
+        <h1>Authentic Chicken · Real Taste</h1>
+        <p class="lead text-white mt-3">Famous since 2010 | Mehmoodiya Market, Muzaffarnagar</p>
+        <p class="text-warning fw-semibold">Owner: Mohd Amir Saifi</p>
         <div class="mt-4">
-            <a href="#menu-section" class="btn btn-warning-custom me-3"><i class="fas fa-utensils me-2"></i>मेनू देखें</a>
-            <a href="tel:9760854756" class="btn btn-outline-light-custom"><i class="fas fa-phone-alt me-2"></i>कॉल करें</a>
+            <a href="#menu" class="btn btn-gold me-3"><i class="fas fa-utensils me-2"></i>Explore Menu</a>
+            <a href="tel:9760854756" class="btn btn-outline-white"><i class="fas fa-phone-alt me-2"></i>Call Now</a>
         </div>
     </div>
 </section>
 
 <!-- Menu Section -->
-<section id="menu-section" class="py-5">
+<section id="menu" class="py-5">
     <div class="container">
-        <h2 class="fw-bold text-danger mb-4"><i class="fas fa-drumstick-bite me-2"></i> हमारा स्पेशल मेनू</h2>
+        <h2 class="section-title"><i class="fas fa-drumstick-bite me-2 text-danger"></i> Signature Menu</h2>
 
-        <!-- Tabs -->
         <ul class="nav nav-pills justify-content-center mb-5" id="menuTabs">
-            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#dryTab">🍗 ड्राई आइटम्स</button></li>
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#gravyTab">🥘 ग्रेवी आइटम्स</button></li>
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pizzaTab">🍕 पिज़्ज़ा</button></li>
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#dry">🍗 Dry Items</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#gravy">🥘 Gravy Dishes</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pizza">🍕 Pizza</button></li>
         </ul>
 
         <div class="tab-content">
-            <!-- Dry Items -->
-            <div class="tab-pane fade show active" id="dryTab">
+            <!-- Dry Items Tab -->
+            <div class="tab-pane fade show active" id="dry">
                 <div class="row">
-                    <!-- Simple items -->
                     <div class="col-md-6">
-                        <div class="menu-card">
+                        <div class="food-card">
                             <div class="d-flex justify-content-between align-items-start">
-                                <div><h5 class="item-title">चिकन कबाब (ड्राई)</h5><small class="text-muted">1 पीस | तंदूरी मसाला</small></div>
-                                <span class="price-chip">₹30</span>
+                                <div><h5 class="item-name">Chicken Kabab (Dry)</h5><small class="text-muted">1 piece | Tandoori spice</small></div>
+                                <span class="price-tag">₹30</span>
                             </div>
-                            <button class="btn btn-sm btn-danger mt-3 add-to-cart" data-name="चिकन कबाब (ड्राई)" data-price="30"><i class="fas fa-cart-plus me-1"></i> कार्ट में जोड़ें</button>
+                            <button class="btn btn-sm btn-danger mt-3 add-to-cart-simple" data-name="Chicken Kabab (Dry)" data-price="30"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="menu-card">
-                            <div class="d-flex justify-content-between"><div><h5 class="item-title">चिकन शावरमा</h5><small>रैप / रोल</small></div><span class="price-chip">₹50</span></div>
-                            <button class="btn btn-sm btn-danger mt-3 add-to-cart" data-name="चिकन शावरमा" data-price="50"><i class="fas fa-cart-plus me-1"></i> कार्ट में जोड़ें</button>
+                        <div class="food-card">
+                            <div class="d-flex justify-content-between"><div><h5 class="item-name">Chicken Shawarma</h5><small>Wrap / Roll</small></div><span class="price-tag">₹50</span></div>
+                            <button class="btn btn-sm btn-danger mt-3 add-to-cart-simple" data-name="Chicken Shawarma" data-price="50"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="menu-card">
-                            <div class="d-flex justify-content-between"><div><h5 class="item-title">चिकन बर्गर</h5><small>क्रिस्पी चिकन</small></div><span class="price-chip">₹70</span></div>
-                            <button class="btn btn-sm btn-danger mt-3 add-to-cart" data-name="चिकन बर्गर" data-price="70"><i class="fas fa-cart-plus me-1"></i> कार्ट में जोड़ें</button>
+                        <div class="food-card">
+                            <div class="d-flex justify-content-between"><div><h5 class="item-name">Chicken Burger</h5><small>Crispy patty</small></div><span class="price-tag">₹70</span></div>
+                            <button class="btn btn-sm btn-danger mt-3 add-to-cart-simple" data-name="Chicken Burger" data-price="70"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="menu-card">
-                            <div class="d-flex justify-content-between"><div><h5 class="item-title">चिकन ट्विस्टर</h5><small>मेयो & लेटस</small></div><span class="price-chip">₹70</span></div>
-                            <button class="btn btn-sm btn-danger mt-3 add-to-cart" data-name="चिकन ट्विस्टर" data-price="70"><i class="fas fa-cart-plus me-1"></i> कार्ट में जोड़ें</button>
+                        <div class="food-card">
+                            <div class="d-flex justify-content-between"><div><h5 class="item-name">Chicken Twister</h5><small>Mayo & lettuce</small></div><span class="price-tag">₹70</span></div>
+                            <button class="btn btn-sm btn-danger mt-3 add-to-cart-simple" data-name="Chicken Twister" data-price="70"><i class="fas fa-cart-plus me-1"></i> Add to Cart</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-4"><h4 class="fw-bold text-danger"><i class="fas fa-fire me-2"></i>चिकन फ्राई स्पेशल</h4><hr></div>
+                <div class="mt-4"><h3 class="fw-bold text-danger"><i class="fas fa-fire me-2"></i>Special Chicken Fry</h3><hr class="opacity-25"></div>
                 <div class="row">
-                    <!-- Chicken Fry Classic with variants -->
+                    <!-- Classic Chicken Fry -->
                     <div class="col-md-6">
-                        <div class="menu-card">
-                            <h5 class="item-title">🍗 चिकन फ्राई (क्लासिक)</h5>
-                            <div class="variant-group" data-item-base="चिकन फ्राई (क्लासिक)">
-                                <button class="variant-btn" data-variant-name="चिकन फ्राई (क्वार्टर)" data-price="80">क्वार्टर ₹80</button>
-                                <button class="variant-btn" data-variant-name="चिकन फ्राई (हाफ)" data-price="150">हाफ ₹150</button>
-                                <button class="variant-btn" data-variant-name="चिकन फ्राई (फुल)" data-price="300">फुल ₹300</button>
+                        <div class="food-card">
+                            <h5 class="item-name">🍗 Classic Chicken Fry</h5>
+                            <div class="variant-group" data-card-id="classic">
+                                <button class="variant-btn" data-variant="Classic Chicken Fry (Quarter)" data-price="80">Quarter ₹80</button>
+                                <button class="variant-btn" data-variant="Classic Chicken Fry (Half)" data-price="150">Half ₹150</button>
+                                <button class="variant-btn" data-variant="Classic Chicken Fry (Full)" data-price="300">Full ₹300</button>
                             </div>
-                            <div class="instant-wa-area" id="wa-area-classic"></div>
+                            <div class="instant-wa-area" id="wa-classic"></div>
                         </div>
                     </div>
-                    <!-- Chicken Fry Green -->
+                    <!-- Green Chicken Fry -->
                     <div class="col-md-6">
-                        <div class="menu-card">
-                            <h5 class="item-title">🌿 चिकन फ्राई (हरा भरा)</h5>
-                            <div class="variant-group" data-item-base="चिकन फ्राई हरा भरा">
-                                <button class="variant-btn" data-variant-name="चिकन फ्राई हरा भरा (क्वार्टर)" data-price="90">क्वार्टर ₹90</button>
-                                <button class="variant-btn" data-variant-name="चिकन फ्राई हरा भरा (हाफ)" data-price="160">हाफ ₹160</button>
-                                <button class="variant-btn" data-variant-name="चिकन फ्राई हरा भरा (फुल)" data-price="300">फुल ₹300</button>
+                        <div class="food-card">
+                            <h5 class="item-name">🌿 Green Herb Chicken Fry</h5>
+                            <div class="variant-group" data-card-id="green">
+                                <button class="variant-btn" data-variant="Green Chicken Fry (Quarter)" data-price="90">Quarter ₹90</button>
+                                <button class="variant-btn" data-variant="Green Chicken Fry (Half)" data-price="160">Half ₹160</button>
+                                <button class="variant-btn" data-variant="Green Chicken Fry (Full)" data-price="300">Full ₹300</button>
                             </div>
-                            <div class="instant-wa-area" id="wa-area-green"></div>
+                            <div class="instant-wa-area" id="wa-green"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Gravy Tab -->
-            <div class="tab-pane fade" id="gravyTab">
+            <div class="tab-pane fade" id="gravy">
                 <div class="row">
-                    <div class="col-md-6"><div class="menu-card"><h5 class="item-title">चिकन करी (ग्रेवी)</h5><div class="variant-group"><button class="variant-btn" data-variant-name="चिकन करी (हाफ)" data-price="160">हाफ ₹160</button><button class="variant-btn" data-variant-name="चिकन करी (फुल)" data-price="280">फुल ₹280</button></div><div class="instant-wa-area"></div></div></div>
-                    <div class="col-md-6"><div class="menu-card"><h5 class="item-title">बटर चिकन</h5><div class="variant-group"><button class="variant-btn" data-variant-name="बटर चिकन (हाफ)" data-price="190">हाफ ₹190</button><button class="variant-btn" data-variant-name="बटर चिकन (फुल)" data-price="340">फुल ₹340</button></div><div class="instant-wa-area"></div></div></div>
-                    <div class="col-md-6"><div class="menu-card"><h5 class="item-title">चिकन हांडी</h5><div class="variant-group"><button class="variant-btn" data-variant-name="चिकन हांडी (हाफ)" data-price="170">हाफ ₹170</button><button class="variant-btn" data-variant-name="चिकन हांडी (फुल)" data-price="300">फुल ₹300</button></div><div class="instant-wa-area"></div></div></div>
+                    <div class="col-md-6"><div class="food-card"><h5 class="item-name">Chicken Curry (Gravy)</h5><div class="variant-group"><button class="variant-btn" data-variant="Chicken Curry (Half)" data-price="160">Half ₹160</button><button class="variant-btn" data-variant="Chicken Curry (Full)" data-price="280">Full ₹280</button></div><div class="instant-wa-area"></div></div></div>
+                    <div class="col-md-6"><div class="food-card"><h5 class="item-name">Butter Chicken</h5><div class="variant-group"><button class="variant-btn" data-variant="Butter Chicken (Half)" data-price="190">Half ₹190</button><button class="variant-btn" data-variant="Butter Chicken (Full)" data-price="340">Full ₹340</button></div><div class="instant-wa-area"></div></div></div>
+                    <div class="col-md-6"><div class="food-card"><h5 class="item-name">Chicken Handi</h5><div class="variant-group"><button class="variant-btn" data-variant="Chicken Handi (Half)" data-price="170">Half ₹170</button><button class="variant-btn" data-variant="Chicken Handi (Full)" data-price="300">Full ₹300</button></div><div class="instant-wa-area"></div></div></div>
                 </div>
             </div>
 
             <!-- Pizza Tab -->
-            <div class="tab-pane fade" id="pizzaTab">
+            <div class="tab-pane fade" id="pizza">
                 <div class="row">
-                    <div class="col-md-6"><div class="menu-card"><h5 class="item-title">चिकन टिक्का पिज़्ज़ा</h5><div class="variant-group"><button class="variant-btn" data-variant-name="चिकन टिक्का पिज़्ज़ा (स्मॉल)" data-price="120">स्मॉल ₹120</button><button class="variant-btn" data-variant-name="चिकन टिक्का पिज़्ज़ा (लार्ज)" data-price="220">लार्ज ₹220</button></div><div class="instant-wa-area"></div></div></div>
-                    <div class="col-md-6"><div class="menu-card"><h5 class="item-title">मार्गेरिटा पिज़्ज़ा</h5><div class="variant-group"><button class="variant-btn" data-variant-name="मार्गेरिटा पिज़्ज़ा (स्मॉल)" data-price="100">स्मॉल ₹100</button><button class="variant-btn" data-variant-name="मार्गेरिटा पिज़्ज़ा (लार्ज)" data-price="190">लार्ज ₹190</button></div><div class="instant-wa-area"></div></div></div>
+                    <div class="col-md-6"><div class="food-card"><h5 class="item-name">Chicken Tikka Pizza</h5><div class="variant-group"><button class="variant-btn" data-variant="Chicken Tikka Pizza (Small)" data-price="120">Small ₹120</button><button class="variant-btn" data-variant="Chicken Tikka Pizza (Large)" data-price="220">Large ₹220</button></div><div class="instant-wa-area"></div></div></div>
+                    <div class="col-md-6"><div class="food-card"><h5 class="item-name">Margherita Pizza</h5><div class="variant-group"><button class="variant-btn" data-variant="Margherita Pizza (Small)" data-price="100">Small ₹100</button><button class="variant-btn" data-variant="Margherita Pizza (Large)" data-price="190">Large ₹190</button></div><div class="instant-wa-area"></div></div></div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- About + Contact -->
+<!-- About -->
 <section id="about" class="py-5 bg-white">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-6">
-                <h3 class="fw-bold text-danger">हमारी विरासत <i class="fas fa-award"></i></h3>
-                <p class="lead">Ali-Bake Chicken, Muzaffarnagar का प्रीमियम चिकन आउटलेट, 2010 से बेहतरीन स्वाद दे रहा है। ताज़ा मसाले, शुद्ध चिकन और आपकी पसंद का हर फ्लेवर।</p>
+            <div class="col-md-6 mb-4">
+                <h3 class="fw-bold text-danger">Our Legacy <i class="fas fa-award"></i></h3>
+                <p class="lead">Ali-Bake Chicken has been serving Muzaffarnagar with premium quality chicken since 2010. Fresh spices, halal chicken, and authentic flavours that keep you coming back.</p>
                 <p><i class="fas fa-map-marker-alt text-danger me-2"></i> <strong>Mehmoodiya Market, Near Jama Masjid, Muzaffarnagar (UP)</strong></p>
-                <p><i class="fas fa-clock text-danger me-2"></i> खुलने का समय: शाम 5:00 बजे - रात 11:30 बजे</p>
+                <p><i class="fas fa-clock text-danger me-2"></i> Opening Hours: 5:00 PM – 11:30 PM</p>
             </div>
             <div class="col-md-6">
                 <div class="p-4 rounded-4 shadow-sm" style="background: #fef5e8;">
-                    <h5><i class="fas fa-tag me-2 text-danger"></i> विशेष ऑफर</h5>
-                    <p>✔️ फुल चिकन फ्राई पर 5% छूट (कूपन: ALI5)</p>
-                    <p>✔️ मुफ्त डिलीवरी (Muzaffarnagar city - 2km radius)</p>
-                    <p>📞 ऑर्डर: 9760854756</p>
+                    <h5><i class="fas fa-tag me-2 text-danger"></i> Special Offers</h5>
+                    <p>✔️ 5% off on Full Chicken Fry (Code: ALI5)</p>
+                    <p>✔️ Free delivery within 2km radius (Muzaffarnagar city)</p>
+                    <p>📞 Call & WhatsApp: 9760854756</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
+<!-- Contact + Map -->
 <section id="contact" class="py-5 bg-light">
     <div class="container">
-        <h3 class="fw-bold text-danger mb-4">📍 हमसे जुड़ें</h3>
+        <h3 class="section-title">📍 Get in Touch</h3>
         <div class="row">
             <div class="col-md-5">
                 <p><i class="fab fa-whatsapp text-success fs-4 me-2"></i> <strong>WhatsApp Order:</strong> +91 9760854756</p>
                 <p><i class="fas fa-phone-alt text-danger me-2"></i> <strong>Call:</strong> 9760854756, 7017675012</p>
-                <p><i class="fas fa-envelope me-2"></i> <strong>Email:</strong> albakechicken@food.com</p>
+                <p><i class="fas fa-envelope me-2"></i> <strong>Email:</strong> hello@alibake.com</p>
             </div>
             <div class="col-md-7">
-                <div class="rounded-3 overflow-hidden shadow-sm">
-                    <iframe src="https://maps.google.com/maps?q=Mehmoodiya%20Market%2C%20Muzaffarnagar%2C%20Uttar%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <div class="rounded-4 overflow-hidden shadow-sm">
+                    <iframe src="https://maps.google.com/maps?q=Mehmoodiya%20Market%2C%20Muzaffarnagar%2C%20Uttar%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="240" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
             </div>
         </div>
@@ -506,17 +531,17 @@
             <a href="#" class="text-white-50 me-3"><i class="fab fa-facebook fa-lg"></i></a>
             <a href="https://wa.me/919760854756" class="text-white-50"><i class="fab fa-whatsapp fa-lg"></i></a>
         </div>
-        <p class="small">&copy; 2025 Ali-Bake Chicken - Muzaffarnagar. All rights reserved.</p>
+        <p class="small">&copy; 2025 Ali-Bake Chicken - Muzaffarnagar. Premium taste since 2010.</p>
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Cart System
+    // ---------- CART SYSTEM ----------
     let cart = [];
     const WHATSAPP_NUMBER = "919760854756";
-    const RESTAURANT_NAME = "Ali-Bake Chicken";
-    const ADDRESS = "Mehmoodiya Market, Muzaffarnagar";
+    const STORE_NAME = "Ali-Bake Chicken";
+    const STORE_ADDRESS = "Mehmoodiya Market, Muzaffarnagar";
 
     // DOM elements
     const cartSidebar = document.getElementById('cartSidebar');
@@ -531,7 +556,7 @@
     function renderCart() {
         if (!cartItemsContainer) return;
         if (cart.length === 0) {
-            cartItemsContainer.innerHTML = '<div class="text-center text-muted py-5">🛒 आपका कार्ट खाली है। मेनू से जोड़ें!</div>';
+            cartItemsContainer.innerHTML = '<div class="text-center text-muted py-5">🛒 Your cart is empty. Add delicious items from the menu!</div>';
             cartTotalSpan.innerText = '₹0';
             cartCountSpan.innerText = '0';
             return;
@@ -550,7 +575,7 @@
                     <div class="mt-2 d-flex gap-2">
                         <button class="btn btn-sm btn-outline-secondary inc-qty" data-index="${idx}"><i class="fas fa-plus"></i></button>
                         <button class="btn btn-sm btn-outline-secondary dec-qty" data-index="${idx}"><i class="fas fa-minus"></i></button>
-                        <button class="btn btn-sm btn-outline-danger remove-item" data-index="${idx}"><i class="fas fa-trash"></i> हटाएँ</button>
+                        <button class="btn btn-sm btn-outline-danger remove-item" data-index="${idx}"><i class="fas fa-trash"></i> Remove</button>
                     </div>
                 </div>
             `;
@@ -560,47 +585,78 @@
         const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
         cartCountSpan.innerText = totalQty;
 
-        // Attach events
         document.querySelectorAll('.inc-qty').forEach(btn => {
-            btn.addEventListener('click', (e) => { let i = btn.dataset.index; cart[i].qty++; renderCart(); saveCart(); });
+            btn.addEventListener('click', () => { let i = parseInt(btn.dataset.index); cart[i].qty++; renderCart(); saveCart(); });
         });
         document.querySelectorAll('.dec-qty').forEach(btn => {
-            btn.addEventListener('click', (e) => { let i = btn.dataset.index; if(cart[i].qty > 1) cart[i].qty--; else cart.splice(i,1); renderCart(); saveCart(); });
+            btn.addEventListener('click', () => { let i = parseInt(btn.dataset.index); if(cart[i].qty > 1) cart[i].qty--; else cart.splice(i,1); renderCart(); saveCart(); });
         });
         document.querySelectorAll('.remove-item').forEach(btn => {
-            btn.addEventListener('click', (e) => { let i = btn.dataset.index; cart.splice(i,1); renderCart(); saveCart(); });
+            btn.addEventListener('click', () => { let i = parseInt(btn.dataset.index); cart.splice(i,1); renderCart(); saveCart(); });
         });
     }
 
-    function addToCart(name, price) {
-        const existing = cart.find(i => i.name === name);
+    function addToCart(itemName, price) {
+        const existing = cart.find(i => i.name === itemName);
         if (existing) existing.qty++;
-        else cart.push({ name, price, qty: 1 });
+        else cart.push({ name: itemName, price, qty: 1 });
         renderCart();
         saveCart();
-        // brief feedback
+        // subtle toast feedback
         const toast = document.createElement('div');
-        toast.className = 'alert alert-success position-fixed bottom-0 end-0 m-3 shadow';
-        toast.innerHTML = `<i class="fas fa-check-circle me-2"></i> ${name} कार्ट में जोड़ा गया!`;
+        toast.className = 'alert alert-success position-fixed bottom-0 end-0 m-3 shadow-sm';
+        toast.innerHTML = `<i class="fas fa-check-circle me-2"></i> ${itemName} added to cart!`;
         document.body.appendChild(toast);
         setTimeout(() => toast.remove(), 1500);
     }
 
-    // Instant WhatsApp for Variants
-    function createInstantWaButton(variantName, price, targetDiv) {
-        if (!targetDiv) return;
-        const message = `🍗 *नया ऑर्डर - ${RESTAURANT_NAME}* 🍗%0A%0A▸ *आइटम:* ${variantName}%0A▸ *कीमत:* ₹${price}%0A▸ *मात्रा:* 1%0A▸ *कुल राशि:* ₹${price}%0A%0A📍 *पता:* ${ADDRESS}%0A📞 *मेरा नंबर:* [आपका मोबाइल]%0A%0A✅ *कृपया ऑर्डर कन्फर्म करें*`;
-        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-        targetDiv.innerHTML = `
-            <a href="${waLink}" target="_blank" class="btn-instant-wa">
-                <i class="fab fa-whatsapp fa-lg"></i> अभी ऑर्डर करें (WhatsApp) - ${variantName}
-            </a>
-            <small class="text-muted d-block mt-1 text-center">⚡ एक क्लिक में सीधा WhatsApp पर ऑर्डर भेजें</small>
-        `;
+    // ---------- INSTANT WHATSAPP BUTTON (NO CONFIRM DIALOG) ----------
+    // When a variant button is clicked: add to cart AND show direct WhatsApp button below that card
+    function showInstantWhatsAppButton(cardElement, variantName, price) {
+        let waArea = cardElement.querySelector('.instant-wa-area');
+        if (!waArea) {
+            const group = cardElement.querySelector('.variant-group');
+            if (group) {
+                const newDiv = document.createElement('div');
+                newDiv.className = 'instant-wa-area';
+                group.insertAdjacentElement('afterend', newDiv);
+                waArea = newDiv;
+            }
+        }
+        if (waArea) {
+            const message = `🍗 *NEW ORDER - ${STORE_NAME}* 🍗%0A%0A▸ *Item:* ${variantName}%0A▸ *Price:* ₹${price}%0A▸ *Quantity:* 1%0A▸ *Total:* ₹${price}%0A%0A📍 *Address:* ${STORE_ADDRESS}%0A📞 *My number:* [your mobile]%0A%0A✅ *Please confirm my order*`;
+            const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            waArea.innerHTML = `
+                <a href="${waLink}" target="_blank" rel="noopener" class="btn-wa-direct">
+                    <i class="fab fa-whatsapp fa-lg"></i> Order Now on WhatsApp - ${variantName}
+                </a>
+                <small class="text-muted d-block mt-1 text-center">⚡ Instant pre-filled order</small>
+            `;
+        }
     }
 
-    // Setup all variant buttons
-    function initVariants() {
+    // Handler for all variant buttons
+    function variantClickHandler(e) {
+        const btn = e.currentTarget;
+        const variantName = btn.getAttribute('data-variant');
+        const price = parseInt(btn.getAttribute('data-price'));
+        if (!variantName) return;
+
+        // 1. Add to cart
+        addToCart(variantName, price);
+
+        // 2. Find the parent food-card
+        const card = btn.closest('.food-card');
+        if (card) {
+            showInstantWhatsAppButton(card, variantName, price);
+            // Smooth scroll to the WhatsApp button for better UX
+            const waBtn = card.querySelector('.btn-wa-direct');
+            if (waBtn) waBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    // Attach variant listeners to all existing .variant-btn
+    function initVariantButtons() {
         const variantBtns = document.querySelectorAll('.variant-btn');
         variantBtns.forEach(btn => {
             btn.removeEventListener('click', variantClickHandler);
@@ -608,54 +664,8 @@
         });
     }
 
-    function variantClickHandler(e) {
-        const btn = e.currentTarget;
-        const variantName = btn.getAttribute('data-variant-name');
-        const price = parseInt(btn.getAttribute('data-price'));
-        if (!variantName) return;
-        const card = btn.closest('.menu-card');
-        if (!card) return;
-        let waArea = card.querySelector('.instant-wa-area');
-        if (!waArea) {
-            // create if missing
-            const variantGroup = card.querySelector('.variant-group');
-            if (variantGroup && !card.querySelector('.instant-wa-area')) {
-                const newDiv = document.createElement('div');
-                newDiv.className = 'instant-wa-area mt-3';
-                variantGroup.insertAdjacentElement('afterend', newDiv);
-                waArea = newDiv;
-            }
-        }
-        if (waArea) {
-            createInstantWaButton(variantName, price, waArea);
-            // Scroll to button for visibility
-            waArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-        // Also provide option to add to cart
-        const addToCartConfirm = confirm(`"${variantName}" को कार्ट में जोड़ें या ऊपर WhatsApp बटन से सीधा ऑर्डर करें?\nOK = कार्ट में जोड़ें, Cancel = सिर्फ WhatsApp बटन दिखेगा।`);
-        if (addToCartConfirm) {
-            addToCart(variantName, price);
-        }
-    }
-
-    // Cart Sidebar Controls
-    document.getElementById('openCartSidebar')?.addEventListener('click', () => { cartSidebar.classList.add('open'); overlay.classList.add('show'); });
-    document.getElementById('closeCartBtn')?.addEventListener('click', () => { cartSidebar.classList.remove('open'); overlay.classList.remove('show'); });
-    overlay?.addEventListener('click', () => { cartSidebar.classList.remove('open'); overlay.classList.remove('show'); });
-    document.getElementById('clearCartBtn')?.addEventListener('click', () => { if(confirm('कार्ट खाली करें?')){ cart = []; renderCart(); saveCart(); cartSidebar.classList.remove('open'); overlay.classList.remove('show'); } });
-
-    // Checkout cart via WhatsApp
-    document.getElementById('checkoutCartBtn')?.addEventListener('click', () => {
-        if (cart.length === 0) { alert('कृपया पहले कोई आइटम कार्ट में जोड़ें!'); return; }
-        let msg = `🍽️ *नया ऑर्डर - ${RESTAURANT_NAME}* 🍽️%0A%0A📋 *ऑर्डर विवरण:*%0A`;
-        let total = 0;
-        cart.forEach(item => { msg += `▸ ${item.name} x ${item.qty} = ₹${item.price * item.qty}%0A`; total += item.price * item.qty; });
-        msg += `%0A💰 *कुल राशि:* ₹${total}%0A📍 *पता:* ${ADDRESS}%0A🙏 *कृपया डिलीवरी पता भेजें*`;
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
-    });
-
-    // Add to cart for simple buttons
-    document.querySelectorAll('.add-to-cart').forEach(btn => {
+    // Simple add-to-cart buttons
+    document.querySelectorAll('.add-to-cart-simple').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const name = btn.getAttribute('data-name');
             const price = parseInt(btn.getAttribute('data-price'));
@@ -663,13 +673,30 @@
         });
     });
 
-    // Re-init variants when tab changes (Bootstrap just toggles, but ensure)
-    document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
-        tab.addEventListener('shown.bs.tab', () => { initVariants(); });
+    // Cart sidebar controls
+    document.getElementById('openCartSidebar')?.addEventListener('click', () => { cartSidebar.classList.add('open'); overlay.classList.add('show'); });
+    document.getElementById('closeCartBtn')?.addEventListener('click', () => { cartSidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    overlay?.addEventListener('click', () => { cartSidebar.classList.remove('open'); overlay.classList.remove('show'); });
+    document.getElementById('clearCartBtn')?.addEventListener('click', () => { if(confirm('Clear entire cart?')){ cart = []; renderCart(); saveCart(); cartSidebar.classList.remove('open'); overlay.classList.remove('show'); } });
+
+    // Checkout cart via WhatsApp
+    document.getElementById('checkoutCartBtn')?.addEventListener('click', () => {
+        if (cart.length === 0) { alert('Your cart is empty. Add items first!'); return; }
+        let msg = `🍽️ *NEW ORDER - ${STORE_NAME}* 🍽️%0A%0A📋 *Order Details:*%0A`;
+        let total = 0;
+        cart.forEach(item => { msg += `▸ ${item.name} x ${item.qty} = ₹${item.price * item.qty}%0A`; total += item.price * item.qty; });
+        msg += `%0A💰 *Total Amount:* ₹${total}%0A📍 *Pickup/Delivery:* ${STORE_ADDRESS}%0A🙏 *Please send delivery address*`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
+    // Re-init variant buttons on tab change (Bootstrap pills)
+    document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
+        tab.addEventListener('shown.bs.tab', () => { initVariantButtons(); });
+    });
+
+    // Initial load
     loadCart();
-    initVariants();
+    initVariantButtons();
 </script>
 </body>
 </html>
