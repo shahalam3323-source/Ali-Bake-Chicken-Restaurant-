@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali-Bake Chicken Foods | Muzaffarnagar | मशहूर चिकन सेंटर</title>
+    <meta name="description" content="Mehmoodiya Market, Muzaffarnagar का मशहूर Ali-Bake चिकन रेस्टोरेंट। लजीज चिकन, कबाब, पिज़्ज़ा और स्पेशल मुर्गा व्यंजन।">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍗</text></svg>">
+
+    <style>
+        /* --- कस्टम CSS --- */
+        :root {
+            --primary-red: #d32f2f;
+            --secondary-yellow: #ffc107;
+            --dark-bg: #212529;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            padding-top: 0;
+        }
+
+        /* नेविगेशन बार */
+        .navbar {
+            background-color: var(--primary-red) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--secondary-yellow) !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+        .btn-order-nav {
+            background-color: var(--secondary-yellow);
+            color: var(--dark-bg);
+            font-weight: 700;
+            border: none;
+        }
+
+        /* हीरो सेक्शन */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary-yellow);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* मेनू सेक्शन */
+        .menu-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+        .section-title {
+            text-align: center;
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        /* मेनू टैब्स */
+        .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+            background-color: var(--primary-red);
+            color: var(--secondary-yellow);
+        }
+        .nav-pills .nav-link {
+            color: var(--primary-red);
+            font-weight: 600;
+            margin: 0 5px;
+            border-radius: 30px;
+            padding: 10px 25px;
+            border: 2px solid var(--primary-red);
+        }
+
+        /* मेनू आइटम कार्ड */
+        .menu-item-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-left: 5px solid var(--primary-red);
+            border-top: 1px solid #eee;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+        }
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+        .price-details span {
+            font-size: 0.9rem;
+            color: #666;
+            margin-right: 10px;
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .price-details .price-highlight {
+             color: var(--primary-red);
+             font-weight: bold;
+        }
+        .badge-sizes {
+            background: #e9ecef;
+            color: #495057;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* कार्ट और ऑर्डर सिस्टम */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1050;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            display: none;
+        }
+        .cart-overlay.show {
+            display: block;
+        }
+        .add-to-cart-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .add-to-cart-btn:hover {
+            background: #b71c1c;
+            transform: scale(1.05);
+        }
+        .cart-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        /* संपर्क सेक्शन */
+        .contact-section {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 60px 0;
+        }
+        .contact-info i {
+            color: var(--secondary-yellow);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .business-hours {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .map-container {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* फूटर */
+        .footer {
+            background-color: #111;
+            color: #888;
+            padding: 40px 0 20px;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .footer-links a:hover {
+            color: var(--secondary-yellow);
+        }
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--secondary-yellow);
+        }
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+        }
+
+        /* व्हाट्सएप बटन */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* मोबाइल के लिए */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .nav-pills .nav-link { margin-bottom: 10px; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- व्हाट्सएप फ्लोटिंग बटन -->
+    <a href="https://wa.me/919760854756?text=Hello%20Ali%20Bake%20Chicken,%20I%20want%20to%20order%20from%20your%20menu" 
+       class="whatsapp-float" 
+       target="_blank">
+       <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- कार्ट साइडबार -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4><i class="fas fa-shopping-cart me-2"></i>आपका ऑर्डर</h4>
+            <button class="btn btn-sm btn-danger" id="closeCart">&times;</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="mt-4 pt-3 border-top">
+            <div class="d-flex justify-content-between">
+                <h5>कुल राशि:</h5>
+                <h5 class="cart-total" id="cartTotal">₹0</h5>
+            </div>
+            <button class="btn btn-warning w-100 mt-3 fw-bold" id="checkoutBtn">
+                <i class="fab fa-whatsapp me-2"></i>WhatsApp पर ऑर्डर करें
+            </button>
+            <button class="btn btn-outline-danger w-100 mt-2" id="clearCart">
+                <i class="fas fa-trash me-2"></i>कार्ट खाली करें
+            </button>
+        </div>
+    </div>
+
+    <!-- नेविगेशन बार -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-drumstick-bite me-2"></i>ALI-BAKE CHICKEN</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#menu">मेनू</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">हमारे बारे में</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">संपर्क</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-order-nav px-4 py-2" id="openCart">
+                            <i class="fas fa-shopping-cart me-2"></i>कार्ट <span class="badge bg-dark" id="cartCount">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- हीरो सेक्शन -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">लजीज चिकन का असली स्वाद!</h1>
+            <p class="hero-subtitle">Mehmoodiya Market, Muzaffarnagar का मशहूर Ali-Bake</p>
+            <p class="mb-4">Owner: Mohd Amir Saifi | Since 2010</p>
+            <a href="#menu" class="btn btn-lg btn-warning fw-bold px-5 py-3">
+                <i class="fas fa-utensils me-2"></i>मेनू देखें
+            </a>
+            <a href="tel:9760854756" class="btn btn-lg btn-light fw-bold px-5 py-3 ms-3">
+                <i class="fas fa-phone-alt me-2"></i>अभी कॉल करें
+            </a>
+        </div>
+    </section>
+
+    <!-- मेनू सेक्शन -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-book-open me-2"></i>हमारा खास मेनू</h2>
+
+            <ul class="nav nav-pills justify-content-center mb-5" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-dry-tab" data-bs-toggle="pill" data-bs-target="#pills-dry">🍗 ड्राई आइटम्स</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-gravy-tab" data-bs-toggle="pill" data-bs-target="#pills-gravy">🥘 ग्रेवी आइटम्स</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-pizza-tab" data-bs-toggle="pill" data-bs-target="#pills-pizza">🍕 पिज़्ज़ा</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+
+                <!-- ड्राई आइटम्स -->
+                <div class="tab-pane fade show active" id="pills-dry" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">1. चिकन कबाब (ड्राई)</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹30</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन कबाब (ड्राई)" data-price="30">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">2. चिकन शावरमा</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹50</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन शावरमा" data-price="50">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">3. चिकन बर्गर</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹70</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन बर्गर" data-price="70">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">4. चिकन ट्विस्टर</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹70</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन ट्विस्टर" data-price="70">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <h5 class="text-danger mb-3"><i class="fas fa-star me-2"></i>चिकन फ्राई स्पेशल</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">5. चिकन फ्राई</h5>
+                                <div class="price-details mt-3">
+                                    <span>क्वार्टर: <b class="price-highlight">₹80</b></span>
+                                    <span>हाफ: <b class="price-highlight">₹150</b></span>
+                                    <span>फुल: <b class="price-highlight">₹300</b></span>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई (क्वार्टर)" data-price="80">क्वार्टर +</button>
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई (हाफ)" data-price="150">हाफ +</button>
+                                    <button class="add-to-cart-btn" data-item="चिकन फ्राई (फुल)" data-price="300">फुल +</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">6. चिकन फ्राई (हरा भरा)</h5>
+                                <div class="price-details mt-3">
+                                    <span>क्वार्टर: <b class="price-highlight">₹90</b></span>
+                                    <span>हाफ: <b class="price-highlight">₹160</b></span>
+                                    <span>फुल: <b class="price-highlight">₹300</b></span>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई हरा भरा (क्वार्टर)" data-price="90">क्वार्टर +</button>
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई हरा भरा (हाफ)" data-price="160">हाफ +</button>
+                                    <button class="add-to-cart-btn" data-item="चिकन फ्राई हरा भरा (फुल)" data-price="300">फुल +</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="i<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali-Bake Chicken Foods | Muzaffarnagar | मशहूर चिकन सेंटर</title>
+    <meta name="description" content="Mehmoodiya Market, Muzaffarnagar का मशहूर Ali-Bake चिकन रेस्टोरेंट। लजीज चिकन, कबाब, पिज़्ज़ा और स्पेशल मुर्गा व्यंजन।">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍗</text></svg>">
+
+    <style>
+        /* --- कस्टम CSS --- */
+        :root {
+            --primary-red: #d32f2f;
+            --secondary-yellow: #ffc107;
+            --dark-bg: #212529;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            padding-top: 0;
+        }
+
+        /* नेविगेशन बार */
+        .navbar {
+            background-color: var(--primary-red) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--secondary-yellow) !important;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+        .btn-order-nav {
+            background-color: var(--secondary-yellow);
+            color: var(--dark-bg);
+            font-weight: 700;
+            border: none;
+        }
+
+        /* हीरो सेक्शन */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary-yellow);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* मेनू सेक्शन */
+        .menu-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+        .section-title {
+            text-align: center;
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        /* मेनू टैब्स */
+        .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+            background-color: var(--primary-red);
+            color: var(--secondary-yellow);
+        }
+        .nav-pills .nav-link {
+            color: var(--primary-red);
+            font-weight: 600;
+            margin: 0 5px;
+            border-radius: 30px;
+            padding: 10px 25px;
+            border: 2px solid var(--primary-red);
+        }
+
+        /* मेनू आइटम कार्ड */
+        .menu-item-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-left: 5px solid var(--primary-red);
+            border-top: 1px solid #eee;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+        }
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+        .price-details span {
+            font-size: 0.9rem;
+            color: #666;
+            margin-right: 10px;
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .price-details .price-highlight {
+             color: var(--primary-red);
+             font-weight: bold;
+        }
+        .badge-sizes {
+            background: #e9ecef;
+            color: #495057;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* कार्ट और ऑर्डर सिस्टम */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1050;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            display: none;
+        }
+        .cart-overlay.show {
+            display: block;
+        }
+        .add-to-cart-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .add-to-cart-btn:hover {
+            background: #b71c1c;
+            transform: scale(1.05);
+        }
+        .cart-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        /* संपर्क सेक्शन */
+        .contact-section {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 60px 0;
+        }
+        .contact-info i {
+            color: var(--secondary-yellow);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .business-hours {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .map-container {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* फूटर */
+        .footer {
+            background-color: #111;
+            color: #888;
+            padding: 40px 0 20px;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .footer-links a:hover {
+            color: var(--secondary-yellow);
+        }
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--secondary-yellow);
+        }
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+        }
+
+        /* व्हाट्सएप बटन */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* मोबाइल के लिए */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .nav-pills .nav-link { margin-bottom: 10px; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- व्हाट्सएप फ्लोटिंग बटन -->
+    <a href="https://wa.me/919760854756?text=Hello%20Ali%20Bake%20Chicken,%20I%20want%20to%20order%20from%20your%20menu" 
+       class="whatsapp-float" 
+       target="_blank">
+       <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- कार्ट साइडबार -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4><i class="fas fa-shopping-cart me-2"></i>आपका ऑर्डर</h4>
+            <button class="btn btn-sm btn-danger" id="closeCart">&times;</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="mt-4 pt-3 border-top">
+            <div class="d-flex justify-content-between">
+                <h5>कुल राशि:</h5>
+                <h5 class="cart-total" id="cartTotal">₹0</h5>
+            </div>
+            <button class="btn btn-warning w-100 mt-3 fw-bold" id="checkoutBtn">
+                <i class="fab fa-whatsapp me-2"></i>WhatsApp पर ऑर्डर करें
+            </button>
+            <button class="btn btn-outline-danger w-100 mt-2" id="clearCart">
+                <i class="fas fa-trash me-2"></i>कार्ट खाली करें
+            </button>
+        </div>
+    </div>
+
+    <!-- नेविगेशन बार -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-drumstick-bite me-2"></i>ALI-BAKE CHICKEN</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#menu">मेनू</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">हमारे बारे में</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">संपर्क</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-order-nav px-4 py-2" id="openCart">
+                            <i class="fas fa-shopping-cart me-2"></i>कार्ट <span class="badge bg-dark" id="cartCount">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- हीरो सेक्शन -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">लजीज चिकन का असली स्वाद!</h1>
+            <p class="hero-subtitle">Mehmoodiya Market, Muzaffarnagar का मशहूर Ali-Bake</p>
+            <p class="mb-4">Owner: Mohd Amir Saifi | Since 2010</p>
+            <a href="#menu" class="btn btn-lg btn-warning fw-bold px-5 py-3">
+                <i class="fas fa-utensils me-2"></i>मेनू देखें
+            </a>
+            <a href="tel:9760854756" class="btn btn-lg btn-light fw-bold px-5 py-3 ms-3">
+                <i class="fas fa-phone-alt me-2"></i>अभी कॉल करें
+            </a>
+        </div>
+    </section>
+
+    <!-- मेनू सेक्शन -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-book-open me-2"></i>हमारा खास मेनू</h2>
+
+            <ul class="nav nav-pills justify-content-center mb-5" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-dry-tab" data-bs-toggle="pill" data-bs-target="#pills-dry">🍗 ड्राई आइटम्स</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-gravy-tab" data-bs-toggle="pill" data-bs-target="#pills-gravy">🥘 ग्रेवी आइटम्स</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-pizza-tab" data-bs-toggle="pill" data-bs-target="#pills-pizza">🍕 पिज़्ज़ा</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+
+                <!-- ड्राई आइटम्स -->
+                <div class="tab-pane fade show active" id="pills-dry" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">1. चिकन कबाब (ड्राई)</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹30</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन कबाब (ड्राई)" data-price="30">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">2. चिकन शावरमा</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹50</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन शावरमा" data-price="50">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">3. चिकन बर्गर</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹70</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन बर्गर" data-price="70">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="item-name mb-1">4. चिकन ट्विस्टर</h5>
+                                        <small class="text-muted">1 पीस</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="price-tag me-3">₹70</span>
+                                        <button class="add-to-cart-btn" data-item="चिकन ट्विस्टर" data-price="70">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <h5 class="text-danger mb-3"><i class="fas fa-star me-2"></i>चिकन फ्राई स्पेशल</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">5. चिकन फ्राई</h5>
+                                <div class="price-details mt-3">
+                                    <span>क्वार्टर: <b class="price-highlight">₹80</b></span>
+                                    <span>हाफ: <b class="price-highlight">₹150</b></span>
+                                    <span>फुल: <b class="price-highlight">₹300</b></span>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई (क्वार्टर)" data-price="80">क्वार्टर +</button>
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई (हाफ)" data-price="150">हाफ +</button>
+                                    <button class="add-to-cart-btn" data-item="चिकन फ्राई (फुल)" data-price="300">फुल +</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">6. चिकन फ्राई (हरा भरा)</h5>
+                                <div class="price-details mt-3">
+                                    <span>क्वार्टर: <b class="price-highlight">₹90</b></span>
+                                    <span>हाफ: <b class="price-highlight">₹160</b></span>
+                                    <span>फुल: <b class="price-highlight">₹300</b></span>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई हरा भरा (क्वार्टर)" data-price="90">क्वार्टर +</button>
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई हरा भरा (हाफ)" data-price="160">हाफ +</button>
+                                    <button class="add-to-cart-btn" data-item="चिकन फ्राई हरा भरा (फुल)" data-price="300">फुल +</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="menu-item-card">
+                                <h5 class="item-name">7. चिकन फ्राई (फुल क्रीम)</h5>
+                                <div class="price-details mt-3">
+                                    <span>क्वार्टर: <b class="price-highlight">₹100</b></span>
+                                    <span>हाफ: <b class="price-highlight">₹180</b></span>
+                                    <span>फुल: <b class="price-highlight">₹350</b></span>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="add-to-cart-btn me-2" data-item="चिकन फ्राई फुल क्रीम (क्वार्टर)" data-price="100">क्वार्टर +</button>
+
